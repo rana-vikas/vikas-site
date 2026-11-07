@@ -10,8 +10,15 @@ import { pageMetadata } from "@/lib/seo/metadata";
 // One static page per file in content/travel/; any other slug 404s.
 export const dynamicParams = false;
 
+// A static export refuses a dynamic route with zero pages, so while there are
+// no trips we emit one placeholder that renders the 404 page. It can't clash
+// with a real trip: content file names must be slugs, which can't contain "_".
+const NO_TRIPS_PLACEHOLDER = "__no-trips";
+
 export function generateStaticParams() {
-  return getTrips().map((trip) => ({ slug: trip.slug }));
+  const trips = getTrips();
+  if (trips.length === 0) return [{ slug: NO_TRIPS_PLACEHOLDER }];
+  return trips.map((trip) => ({ slug: trip.slug }));
 }
 
 export async function generateMetadata(props: PageProps<"/travel/[slug]">) {
