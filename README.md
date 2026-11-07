@@ -58,6 +58,11 @@ npm run test:e2e     # Playwright, against a running site (PLAYWRIGHT_BASE_URL, 
   ([web3forms.com](https://web3forms.com)). Public by design; until it's set,
   the contact page shows an email link instead of the form.
 
+## Deploying
+
+Not deployed yet — see [`docs/phase-6-deploy.md`](docs/phase-6-deploy.md)
+for the step-by-step plan (Cloudflare Pages, then retiring the old stack).
+
 ## History
 
 Until November 2026 this ran as a self-hosted Docker stack (Postgres, MinIO,
