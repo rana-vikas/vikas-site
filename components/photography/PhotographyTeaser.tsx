@@ -46,7 +46,6 @@ export function PhotographyTeaser({ photos }: { photos: Photo[] }) {
                     alt={photo.image.alt ?? photo.caption ?? "Photo"}
                     fill
                     loading="lazy"
-                    unoptimized
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     sizes="(min-width: 1024px) 25vw, 50vw"
                   />

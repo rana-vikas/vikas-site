@@ -24,7 +24,6 @@ export function TripCard({
                 src={trip.cover.src}
                 alt={trip.cover.alt ?? trip.title}
                 fill
-                unoptimized
                 className="object-cover"
               />
               {trip.latest && (

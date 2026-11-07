@@ -25,7 +25,6 @@ export function LatestTravelSection({ trip }: { trip: TravelTrip | null }) {
                   src={trip.cover.src}
                   alt={trip.cover.alt ?? trip.title}
                   fill
-                  unoptimized
                   loading="lazy"
                   className="object-cover"
                   sizes="(min-width: 1024px) 58vw, 100vw"

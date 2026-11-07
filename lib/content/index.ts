@@ -76,7 +76,38 @@ function publishedWithIds<T extends { published: boolean }>(items: T[], prefix: 
 
 const time = (date: Date | null) => date?.getTime() ?? -Infinity;
 
-export function loadContent(dir: string = DEFAULT_CONTENT_DIR) {
+// Every public-file path the content points at: image `src`s and the resume.
+function referencedFiles(value: unknown, found: string[] = []): string[] {
+  if (Array.isArray(value)) {
+    value.forEach((item) => referencedFiles(item, found));
+  } else if (value && typeof value === "object" && !(value instanceof Date)) {
+    for (const [key, child] of Object.entries(value)) {
+      if ((key === "src" || key === "resume") && typeof child === "string") found.push(child);
+      else referencedFiles(child, found);
+    }
+  }
+  return found;
+}
+
+// Fails the build on a typo'd or forgotten image instead of shipping a broken <img>.
+function assertFilesExist(content: object, publicDir: string) {
+  const missing = [...new Set(referencedFiles(content))].filter(
+    (src) => !fs.existsSync(path.join(publicDir, decodeURI(src))),
+  );
+  if (missing.length > 0) {
+    throw new ContentError(
+      "content/",
+      `These files are referenced but missing from public/ (run \`npm run images\`?):\n${missing
+        .map((src) => `  ${src}`)
+        .join("\n")}`,
+    );
+  }
+}
+
+export function loadContent(
+  dir: string = DEFAULT_CONTENT_DIR,
+  publicDir: string = path.join(dir, "..", "public"),
+) {
   const profile = readJson(dir, "profile.json", profileSchema);
   const careerFile = readJson(dir, "career.json", careerFileSchema);
   const fitnessFile = readJson(dir, "fitness.json", fitnessFileSchema);
@@ -162,7 +193,9 @@ export function loadContent(dir: string = DEFAULT_CONTENT_DIR) {
     // The newest trip is the "latest" one (badge on its card, homepage feature).
     .map((trip, index) => ({ ...trip, latest: index === 0 }));
 
-  return { profile, career, fitness, cricket, photography, trips };
+  const content = { profile, career, fitness, cricket, photography, trips };
+  assertFilesExist(content, publicDir);
+  return content;
 }
 
 export type Content = ReturnType<typeof loadContent>;

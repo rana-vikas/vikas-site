@@ -13,19 +13,19 @@ export type HomepageImage = {
 
 export const homepageImages = {
   hero: {
-    src: "/images/homepage/hero.jpg",
+    src: "/images/homepage/hero.webp",
     alt: "Placeholder cinematic backdrop — replace with a real photo of Vikas",
   },
   career: {
-    src: "/images/homepage/career.jpg",
+    src: "/images/homepage/career.webp",
     alt: "Placeholder — modern workspace",
   },
   fitness: {
-    src: "/images/homepage/fitness.jpg",
+    src: "/images/homepage/fitness.webp",
     alt: "Placeholder — training space",
   },
   cricket: {
-    src: "/images/homepage/cricket.jpg",
+    src: "/images/homepage/cricket.webp",
     alt: "Placeholder — cricket ground at dusk",
   },
 } satisfies Record<string, HomepageImage>;

@@ -27,7 +27,6 @@ export function EntryList({ entries }: { entries: FitnessEntry[] }) {
                 src={entry.image.src}
                 alt={entry.image.alt ?? `Day ${entry.dayNumber}`}
                 fill
-                unoptimized
                 className="object-cover"
               />
             </div>

@@ -24,9 +24,27 @@ file name and field, instead of breaking a page.
 - **Long text:** a string, or an array of strings — paragraphs for summaries
   and stories, bullet points for experience descriptions.
 - **Images:** `{ "src": "/images/travel/ladakh/cover.webp", "alt": "..." }`,
-  with the file placed under `public/images/...`.
+  pointing at a file under `public/images/...` — see [Adding images](#adding-images).
+  The build fails if a referenced file doesn't exist.
 - **Homepage:** shows the most recent published trip and the first 4 photos
   marked `"featured": true`.
+
+## Adding images
+
+1. Copy the originals (JPEG/PNG/WebP/TIFF, any size) into `images-src/`,
+   mirroring where they should end up — e.g. `images-src/travel/ladakh-2026/`.
+   This folder is gitignored; your photo library (Immich) stays the home of
+   the originals.
+2. Run `npm run images`. Each new or changed original is resized to at most
+   2000px on its longest side, saved as WebP (quality 80) in
+   `public/images/<same path>/<name>.webp`, and stripped of EXIF — including
+   GPS location. File names are lowercased with spaces turned into hyphens.
+3. Paste the printed `{ "src", "width", "height" }` snippets into the content
+   file, add `alt` text, and commit the new files in `public/images/`.
+
+HEIC photos from a phone aren't supported — export them as JPEG first.
+Camera details (`camera`, `lens`, `iso`, …) for the photography lightbox are
+typed into `photography.json` by hand, since the metadata is stripped.
 
 ## Examples
 

@@ -24,7 +24,6 @@ export function MemoriesGallery({ memories }: { memories: CricketMemory[] }) {
                     src={memory.image.src}
                     alt={memory.image.alt ?? memory.title}
                     fill
-                    unoptimized
                     className="object-cover"
                   />
                 </div>

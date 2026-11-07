@@ -49,3 +49,6 @@ next-env.d.ts
 
 # local backups (DB dumps, media mirror) — never commit real data
 /backups/
+
+# image originals — `npm run images` writes the resized copies to public/images/
+/images-src/

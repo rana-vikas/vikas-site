@@ -26,7 +26,6 @@ export function PhotoGallery({ photos }: { photos: GalleryImage[] }) {
               src={photo.image.src}
               alt={photo.image.alt ?? photo.caption ?? "Photo"}
               fill
-              unoptimized
               className="object-cover transition-transform duration-200 hover:scale-105"
             />
           </button>

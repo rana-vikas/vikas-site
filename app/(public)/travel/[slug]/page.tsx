@@ -49,7 +49,6 @@ export default async function TripPage(props: PageProps<"/travel/[slug]">) {
                 src={trip.cover.src}
                 alt={trip.cover.alt ?? trip.title}
                 fill
-                unoptimized
                 className="object-cover"
               />
             </div>

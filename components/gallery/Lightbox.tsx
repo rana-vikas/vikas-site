@@ -130,7 +130,6 @@ export function Lightbox({
             src={photo.image.src}
             alt={photo.image.alt ?? photo.caption ?? "Photo"}
             fill
-            unoptimized
             className="object-contain"
             sizes="100vw"
             priority

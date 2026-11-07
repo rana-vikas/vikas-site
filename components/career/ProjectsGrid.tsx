@@ -24,7 +24,6 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
                   src={project.cover.src}
                   alt={project.cover.alt ?? project.title}
                   fill
-                  unoptimized
                   className="object-cover"
                 />
               </div>

@@ -123,6 +123,23 @@ describe("loadContent with fixtures", () => {
     expect(() => loadContent(dir)).toThrow(/travel\/bad-trip\.json[\s\S]*startDate/);
   });
 
+  it("fails when a referenced image is missing from public/", () => {
+    baseFixture();
+    const publicDir = path.join(dir, "public");
+    write("public/images/travel/trip/cover.webp", "fake");
+    write("travel/trip.json", {
+      title: "Trip",
+      location: "X",
+      startDate: "2026-01",
+      cover: { src: "/images/travel/trip/cover.webp" },
+      memories: [{ title: "Gone", image: { src: "/images/travel/trip/missing.webp" } }],
+    });
+    expect(() => loadContent(dir, publicDir)).toThrow(/missing from public[\s\S]*missing\.webp/);
+
+    write("public/images/travel/trip/missing.webp", "fake");
+    expect(loadContent(dir, publicDir).trips[0].cover?.src).toBe("/images/travel/trip/cover.webp");
+  });
+
   it("rejects an unknown tournament reference", () => {
     baseFixture();
     write("cricket.json", {

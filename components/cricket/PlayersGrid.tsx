@@ -24,7 +24,6 @@ export function PlayersGrid({ players }: { players: CricketPlayer[] }) {
                     src={player.photo.src}
                     alt={player.photo.alt ?? player.name}
                     fill
-                    unoptimized
                     className="object-cover"
                   />
                 </div>
