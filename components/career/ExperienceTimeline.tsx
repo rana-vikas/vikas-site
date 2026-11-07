@@ -1,4 +1,4 @@
-import type { Experience } from "@/lib/generated/prisma/client";
+import type { Experience } from "@/lib/content";
 import { formatMonthYear } from "@/lib/utils/date";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Timeline } from "@/components/timeline/Timeline";

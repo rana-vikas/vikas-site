@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { getFitness } from "@/lib/content";
+import { siteConfig } from "@/config/site";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { StatsGrid, type Stat } from "@/components/ui/StatsGrid";
 import { CompetitionsList } from "@/components/fitness/CompetitionsList";
@@ -7,28 +8,14 @@ import { ChallengeCard } from "@/components/fitness/ChallengeCard";
 import { ReachOutCta } from "@/components/fitness/ReachOutCta";
 import { pageMetadata } from "@/lib/seo/metadata";
 
-// Renders at request time — see app/(public)/page.tsx for why.
-export const dynamic = "force-dynamic";
-
 export const metadata = pageMetadata({
   title: "Fitness",
   description: "The fitness journey — competitions, challenges, and progress.",
   path: "/fitness",
 });
 
-export default async function FitnessPage() {
-  const [journey, competitions, challenges] = await Promise.all([
-    db.fitnessJourney.findFirst(),
-    db.competition.findMany({
-      where: { published: true },
-      orderBy: [{ date: "desc" }, { order: "asc" }],
-    }),
-    db.fitnessChallenge.findMany({
-      where: { published: true },
-      orderBy: { lengthDays: "asc" },
-      include: { _count: { select: { entries: true } } },
-    }),
-  ]);
+export default function FitnessPage() {
+  const { journey, competitions, challenges } = getFitness();
 
   const yearsActive = journey
     ? Math.max(1, new Date().getFullYear() - journey.startYear)
@@ -93,7 +80,7 @@ export default async function FitnessPage() {
               <ChallengeCard
                 key={challenge.id}
                 challenge={challenge}
-                entryCount={challenge._count.entries}
+                entryCount={challenge.entryCount}
                 delay={index * 0.08}
               />
             ))}
@@ -107,7 +94,7 @@ export default async function FitnessPage() {
         )}
       </section>
 
-      <ReachOutCta email={process.env.ADMIN_EMAIL ?? null} />
+      <ReachOutCta email={siteConfig.email} />
     </>
   );
 }

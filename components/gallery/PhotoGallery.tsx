@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence } from "framer-motion";
-import { publicUrl } from "@/lib/storage/url";
 import { Lightbox, type GalleryImage } from "@/components/gallery/Lightbox";
 
 export function PhotoGallery({ photos }: { photos: GalleryImage[] }) {
@@ -24,8 +23,8 @@ export function PhotoGallery({ photos }: { photos: GalleryImage[] }) {
             className="relative aspect-square overflow-hidden rounded-xl"
           >
             <Image
-              src={publicUrl(photo.media.key)}
-              alt={photo.media.alt ?? photo.caption ?? "Photo"}
+              src={photo.image.src}
+              alt={photo.image.alt ?? photo.caption ?? "Photo"}
               fill
               unoptimized
               className="object-cover transition-transform duration-200 hover:scale-105"

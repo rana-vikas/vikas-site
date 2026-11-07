@@ -1,4 +1,4 @@
-import type { Achievement, Certification } from "@/lib/generated/prisma/client";
+import type { Achievement, Certification } from "@/lib/content";
 import { formatMonthYear } from "@/lib/utils/date";
 import { FadeIn } from "@/components/animations/FadeIn";
 

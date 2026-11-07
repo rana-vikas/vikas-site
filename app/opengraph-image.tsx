@@ -1,15 +1,12 @@
 import { ImageResponse } from "next/og";
-import { db } from "@/lib/db";
+import { getProfile } from "@/lib/content";
 
 export const alt = "Vikas Rana";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Renders at request time — see app/(public)/page.tsx for why.
-export const dynamic = "force-dynamic";
-
-export default async function Image() {
-  const profile = await db.profile.findFirst();
+export default function Image() {
+  const profile = getProfile();
 
   return new ImageResponse(
     (
@@ -28,10 +25,10 @@ export default async function Image() {
         }}
       >
         <div style={{ fontSize: 96, fontWeight: 600, color: "#F4F7FB" }}>
-          {profile?.headline ?? "Vikas Rana"}
+          {profile.headline}
         </div>
         <div style={{ fontSize: 36, color: "#99A4B5", marginTop: 24 }}>
-          {profile?.tagline ?? "Different Worlds. One Person."}
+          {profile.tagline}
         </div>
       </div>
     ),

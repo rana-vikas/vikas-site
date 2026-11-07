@@ -1,12 +1,9 @@
 import Image from "next/image";
-import type { CricketMemory, Media } from "@/lib/generated/prisma/client";
-import { publicUrl } from "@/lib/storage/url";
+import type { CricketMemory } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { HoverLift } from "@/components/animations/HoverLift";
 
-type MemoryWithMedia = CricketMemory & { media: Media | null };
-
-export function MemoriesGallery({ memories }: { memories: MemoryWithMedia[] }) {
+export function MemoriesGallery({ memories }: { memories: CricketMemory[] }) {
   if (memories.length === 0) {
     return (
       <FadeIn>
@@ -21,11 +18,11 @@ export function MemoriesGallery({ memories }: { memories: MemoryWithMedia[] }) {
         <FadeIn key={memory.id} delay={index * 0.06}>
           <HoverLift>
             <div className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
-              {memory.media && (
+              {memory.image && (
                 <div className="relative aspect-square">
                   <Image
-                    src={publicUrl(memory.media.key)}
-                    alt={memory.media.alt ?? memory.title}
+                    src={memory.image.src}
+                    alt={memory.image.alt ?? memory.title}
                     fill
                     unoptimized
                     className="object-cover"

@@ -1,4 +1,4 @@
-import type { Equipment } from "@/lib/generated/prisma/client";
+import type { Equipment } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 
 export function EquipmentList({ equipment }: { equipment: Equipment[] }) {

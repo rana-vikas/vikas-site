@@ -1,9 +1,4 @@
-import { db } from "@/lib/db";
-
-// Renders at request time — content is Prisma-backed and will change via the
-// Phase 8 admin, so a database connection isn't available (or meaningful) to
-// statically prerender this page at build time.
-export const dynamic = "force-dynamic";
+import { getFeaturedPhotos, getLatestTrip } from "@/lib/content";
 import { Hero } from "@/components/hero/Hero";
 import { WorldsGrid } from "@/components/cards/WorldsGrid";
 import { LatestTravelSection } from "@/components/travel/LatestTravelSection";
@@ -28,19 +23,9 @@ export const metadata = {
   title: { absolute: HOME_TITLE },
 };
 
-export default async function Home() {
-  const [latestTrip, featuredPhotos] = await Promise.all([
-    db.travelTrip.findFirst({
-      where: { latest: true, published: true },
-      include: { coverMedia: true },
-    }),
-    db.photo.findMany({
-      where: { featured: true, published: true },
-      orderBy: { order: "asc" },
-      take: 4,
-      include: { media: true },
-    }),
-  ]);
+export default function Home() {
+  const latestTrip = getLatestTrip();
+  const featuredPhotos = getFeaturedPhotos(4);
 
   return (
     <>

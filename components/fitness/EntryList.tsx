@@ -1,11 +1,8 @@
 import Image from "next/image";
-import type { FitnessEntry, Media } from "@/lib/generated/prisma/client";
-import { publicUrl } from "@/lib/storage/url";
+import type { FitnessEntry } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 
-type EntryWithMedia = FitnessEntry & { media: Media | null };
-
-export function EntryList({ entries }: { entries: EntryWithMedia[] }) {
+export function EntryList({ entries }: { entries: FitnessEntry[] }) {
   if (entries.length === 0) {
     return (
       <FadeIn>
@@ -24,11 +21,11 @@ export function EntryList({ entries }: { entries: EntryWithMedia[] }) {
           delay={(index % 10) * 0.03}
           className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]"
         >
-          {entry.media && (
+          {entry.image && (
             <div className="relative aspect-video">
               <Image
-                src={publicUrl(entry.media.key)}
-                alt={entry.media.alt ?? `Day ${entry.dayNumber}`}
+                src={entry.image.src}
+                alt={entry.image.alt ?? `Day ${entry.dayNumber}`}
                 fill
                 unoptimized
                 className="object-cover"

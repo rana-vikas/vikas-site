@@ -1,9 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { db } from "@/lib/db";
-
-// Renders at request time — see app/(public)/page.tsx for why.
-export const dynamic = "force-dynamic";
+import { getChallenges, getTrips } from "@/lib/content";
 
 const staticRoutes: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }[] = [
   { path: "", changeFrequency: "monthly", priority: 1 },
@@ -16,35 +13,29 @@ const staticRoutes: { path: string; changeFrequency: MetadataRoute.Sitemap[numbe
   { path: "/contact", changeFrequency: "yearly", priority: 0.5 },
 ];
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [trips, challenges] = await Promise.all([
-    db.travelTrip.findMany({
-      where: { published: true },
-      select: { slug: true, updatedAt: true },
-    }),
-    db.fitnessChallenge.findMany({
-      where: { published: true },
-      select: { slug: true, updatedAt: true },
-    }),
-  ]);
+export default function sitemap(): MetadataRoute.Sitemap {
+  const trips = getTrips();
+  const challenges = getChallenges();
+  // Content has no edit timestamps; the build time is when it last changed.
+  const builtAt = new Date();
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${siteConfig.url}${route.path}`,
-    lastModified: new Date(),
+    lastModified: builtAt,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
 
   const tripEntries: MetadataRoute.Sitemap = trips.map((trip) => ({
     url: `${siteConfig.url}/travel/${trip.slug}`,
-    lastModified: trip.updatedAt,
+    lastModified: builtAt,
     changeFrequency: "monthly",
     priority: 0.6,
   }));
 
   const challengeEntries: MetadataRoute.Sitemap = challenges.map((challenge) => ({
     url: `${siteConfig.url}/fitness/challenges/${challenge.slug}`,
-    lastModified: challenge.updatedAt,
+    lastModified: builtAt,
     changeFrequency: "weekly",
     priority: 0.5,
   }));

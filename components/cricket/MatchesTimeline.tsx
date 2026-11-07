@@ -1,14 +1,12 @@
-import type { CricketMatch, Tournament } from "@/lib/generated/prisma/client";
+import type { CricketMatch } from "@/lib/content";
 import { formatMonthYear } from "@/lib/utils/date";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Timeline } from "@/components/timeline/Timeline";
 
-type MatchWithTournament = CricketMatch & { tournament: Tournament | null };
-
 export function MatchesTimeline({
   matches,
 }: {
-  matches: MatchWithTournament[];
+  matches: CricketMatch[];
 }) {
   if (matches.length === 0) {
     return (

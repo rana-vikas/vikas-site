@@ -1,12 +1,9 @@
 import Image from "next/image";
-import type { CricketPlayer, Media } from "@/lib/generated/prisma/client";
-import { publicUrl } from "@/lib/storage/url";
+import type { CricketPlayer } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { HoverLift } from "@/components/animations/HoverLift";
 
-type PlayerWithPhoto = CricketPlayer & { photoMedia: Media | null };
-
-export function PlayersGrid({ players }: { players: PlayerWithPhoto[] }) {
+export function PlayersGrid({ players }: { players: CricketPlayer[] }) {
   if (players.length === 0) {
     return (
       <FadeIn>
@@ -21,11 +18,11 @@ export function PlayersGrid({ players }: { players: PlayerWithPhoto[] }) {
         <FadeIn key={player.id} delay={index * 0.06}>
           <HoverLift>
             <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-              {player.photoMedia && (
+              {player.photo && (
                 <div className="relative aspect-square">
                   <Image
-                    src={publicUrl(player.photoMedia.key)}
-                    alt={player.photoMedia.alt ?? player.name}
+                    src={player.photo.src}
+                    alt={player.photo.alt ?? player.name}
                     fill
                     unoptimized
                     className="object-cover"

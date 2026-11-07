@@ -1,11 +1,8 @@
-import { db } from "@/lib/db";
+import { getPhotography } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { EquipmentList } from "@/components/photography/EquipmentList";
 import { PhotoGallery } from "@/components/gallery/PhotoGallery";
 import { pageMetadata } from "@/lib/seo/metadata";
-
-// Renders at request time — see app/(public)/page.tsx for why.
-export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
   title: "Photography",
@@ -13,24 +10,8 @@ export const metadata = pageMetadata({
   path: "/photography",
 });
 
-export default async function PhotographyPage() {
-  const [equipment, albums] = await Promise.all([
-    db.equipment.findMany({
-      where: { published: true },
-      orderBy: { order: "asc" },
-    }),
-    db.photoAlbum.findMany({
-      where: { published: true },
-      orderBy: { createdAt: "desc" },
-      include: {
-        photos: {
-          where: { published: true },
-          orderBy: { order: "asc" },
-          include: { media: true },
-        },
-      },
-    }),
-  ]);
+export default function PhotographyPage() {
+  const { equipment, albums } = getPhotography();
 
   return (
     <>

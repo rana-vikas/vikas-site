@@ -1,10 +1,7 @@
-import { db } from "@/lib/db";
+import { getTrips } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { TripCard } from "@/components/travel/TripCard";
 import { pageMetadata } from "@/lib/seo/metadata";
-
-// Renders at request time — see app/(public)/page.tsx for why.
-export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
   title: "Travel",
@@ -12,12 +9,8 @@ export const metadata = pageMetadata({
   path: "/travel",
 });
 
-export default async function TravelPage() {
-  const trips = await db.travelTrip.findMany({
-    where: { published: true },
-    orderBy: { startDate: "desc" },
-    include: { coverMedia: true },
-  });
+export default function TravelPage() {
+  const trips = getTrips();
 
   return (
     <section className="mx-auto max-w-5xl px-6 pb-24 pt-32">

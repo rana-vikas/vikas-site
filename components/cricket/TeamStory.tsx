@@ -1,4 +1,4 @@
-import type { CricketTeam } from "@/lib/generated/prisma/client";
+import type { CricketTeam } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 
 export function TeamStory({ team }: { team: CricketTeam | null }) {

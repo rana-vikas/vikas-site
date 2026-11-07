@@ -31,10 +31,8 @@ const mobileItem = {
 
 export function NavChrome({
   mainNav,
-  isAdmin,
 }: {
   mainNav: NavItem[];
-  isAdmin: boolean;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -53,7 +51,7 @@ export function NavChrome({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  const items = [...mainNav, ...(isAdmin ? [{ label: "Admin", href: "/admin" }] : [])];
+  const items = mainNav;
 
   return (
     <header

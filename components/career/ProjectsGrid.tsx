@@ -1,12 +1,9 @@
 import Image from "next/image";
-import type { Media, Project } from "@/lib/generated/prisma/client";
-import { publicUrl } from "@/lib/storage/url";
+import type { Project } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { HoverLift } from "@/components/animations/HoverLift";
 
-type ProjectWithCover = Project & { coverMedia: Media | null };
-
-export function ProjectsGrid({ projects }: { projects: ProjectWithCover[] }) {
+export function ProjectsGrid({ projects }: { projects: Project[] }) {
   if (projects.length === 0) {
     return (
       <FadeIn>
@@ -21,11 +18,11 @@ export function ProjectsGrid({ projects }: { projects: ProjectWithCover[] }) {
         const href = project.url ?? project.repoUrl ?? undefined;
         const card = (
           <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-            {project.coverMedia && (
+            {project.cover && (
               <div className="relative aspect-video">
                 <Image
-                  src={publicUrl(project.coverMedia.key)}
-                  alt={project.coverMedia.alt ?? project.title}
+                  src={project.cover.src}
+                  alt={project.cover.alt ?? project.title}
                   fill
                   unoptimized
                   className="object-cover"
