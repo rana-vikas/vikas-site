@@ -1,0 +1,235 @@
+{
+  "experience": [
+    {
+      "company": "Optum / UnitedHealth Group",
+      "title": "Senior Software Engineer II | SRE & Automation Lead",
+      "location": "Gurugram, India",
+      "startDate": "2022-12",
+      "current": true,
+      "description": [
+        "Application stability, availability, and resiliency programs, including peak-season and disaster-recovery readiness",
+        "End-to-end high-priority incident coordination and problem-management follow-through",
+        "Production change governance, including AI-assisted change-risk review",
+        "Design and delivery of enterprise GenAI-enabled tooling for change risk, incident intelligence/reporting, and operational assistance",
+        "Ownership of an enterprise endpoint performance-monitoring application",
+        "Automation-first delivery using Python and Microsoft Power Automate",
+        "Impact Award winner (2025) for leading AI-driven transformation of technology operations"
+      ]
+    },
+    {
+      "company": "Optum / UnitedHealth Group",
+      "title": "Service Level Owner — Public-Health Reporting Platform",
+      "location": "Gurugram, India",
+      "startDate": "2022-02",
+      "endDate": "2022-11",
+      "description": "Owned reliability and 24x7 production support for a state public-health COVID-19 data reporting and analytics platform."
+    },
+    {
+      "company": "Optum / UnitedHealth Group",
+      "title": "Technical Lead — Provider & Network Data Platform",
+      "location": "Gurugram, India",
+      "startDate": "2019-04",
+      "endDate": "2022-02",
+      "description": "Led delivery of a provider-information and network-management system (credentialing, contracts, fee schedules), owning release delivery, sprint planning, and production support."
+    },
+    {
+      "company": "Optum / UnitedHealth Group",
+      "title": "Technical Lead / Scrum Master — Policy Administration Platform",
+      "location": "Gurugram, India",
+      "startDate": "2017-12",
+      "endDate": "2019-04",
+      "description": "Led an offshore delivery team building policy-management functionality; ran Scrum ceremonies and production-change/RCA processes."
+    },
+    {
+      "company": "Optum / UnitedHealth Group",
+      "title": "Project Lead — Claims Payment & Member Billing Systems",
+      "location": "Gurugram, India",
+      "startDate": "2008-08",
+      "endDate": "2017-12",
+      "description": "Progressed from Onsite Service Coordinator to Project Lead across claims-payment processing, provider payment/remittance, and member billing systems."
+    },
+    {
+      "company": "NIIT Technologies (now Coforge)",
+      "title": "Developer",
+      "startDate": "2007-01",
+      "endDate": "2008-08",
+      "description": "Delivered mainframe applications for U.S. insurance and banking clients, including loan-processing and insurance policy-administration platforms."
+    }
+  ],
+  "skills": [
+    {
+      "name": "Site Reliability Engineering",
+      "category": "Reliability & Operations"
+    },
+    {
+      "name": "Incident/problem/change management",
+      "category": "Reliability & Operations"
+    },
+    {
+      "name": "Root-cause analysis",
+      "category": "Reliability & Operations"
+    },
+    {
+      "name": "Disaster-recovery readiness",
+      "category": "Reliability & Operations"
+    },
+    {
+      "name": "Monitoring & observability",
+      "category": "Reliability & Operations"
+    },
+    {
+      "name": "24x7 production support",
+      "category": "Reliability & Operations"
+    },
+    {
+      "name": "GenAI-assisted tooling",
+      "category": "AI & Automation"
+    },
+    {
+      "name": "LLM prompting",
+      "category": "AI & Automation"
+    },
+    {
+      "name": "Intelligent workflow automation",
+      "category": "AI & Automation"
+    },
+    {
+      "name": "Microsoft Power Automate",
+      "category": "AI & Automation"
+    },
+    {
+      "name": "Python automation",
+      "category": "AI & Automation"
+    },
+    {
+      "name": "Python (FastAPI)",
+      "category": "Engineering"
+    },
+    {
+      "name": "React",
+      "category": "Engineering"
+    },
+    {
+      "name": "Docker",
+      "category": "Engineering"
+    },
+    {
+      "name": "Linux/RHEL",
+      "category": "Engineering"
+    },
+    {
+      "name": "SQL",
+      "category": "Engineering"
+    },
+    {
+      "name": "Mainframe (COBOL, JCL, DB2, VSAM, CICS, IMS)",
+      "category": "Engineering"
+    },
+    {
+      "name": "Technical/project leadership",
+      "category": "Leadership"
+    },
+    {
+      "name": "Scrum Master",
+      "category": "Leadership"
+    },
+    {
+      "name": "Service ownership",
+      "category": "Leadership"
+    },
+    {
+      "name": "Cross-functional coordination",
+      "category": "Leadership"
+    },
+    {
+      "name": "Healthcare claims & payments",
+      "category": "Domains"
+    },
+    {
+      "name": "Provider & policy administration",
+      "category": "Domains"
+    },
+    {
+      "name": "Public-health reporting",
+      "category": "Domains"
+    },
+    {
+      "name": "Insurance/banking systems",
+      "category": "Domains"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "ai-assisted-change-governance",
+      "title": "AI-Assisted Change Governance",
+      "summary": "An enterprise platform that reviews production change requests for approval-readiness and risk, using GenAI to summarize risk factors and flag quality gaps before human review.",
+      "featured": true
+    },
+    {
+      "slug": "incident-intelligence-reporting",
+      "title": "Incident Intelligence & Reporting",
+      "summary": "A GenAI-powered platform that summarizes and reports on high-priority incident \"war rooms\" in real time, cutting down manual reporting effort during live incidents.",
+      "featured": true
+    },
+    {
+      "slug": "operational-genai-assistant",
+      "title": "Operational GenAI Assistant",
+      "summary": "A chatbot-style assistant that lets operations teams query incident and change data conversationally instead of digging through dashboards.",
+      "featured": true
+    },
+    {
+      "slug": "application-stability-resiliency-program",
+      "title": "Application Stability & Resiliency Program",
+      "summary": "An enterprise-wide assessment program that evaluates applications for operational readiness — monitoring, disaster-recovery, and reliability gaps — across a large application portfolio.",
+      "featured": true
+    },
+    {
+      "slug": "ai-driven-war-room-reliability-intelligence",
+      "title": "AI-Driven War Room & Reliability Intelligence",
+      "summary": "An integrated initiative connecting incident, chat, and change data into a single reliability picture for leadership visibility.",
+      "featured": true
+    },
+    {
+      "slug": "endpoint-performance-monitoring",
+      "title": "Endpoint Performance Monitoring",
+      "summary": "An application that continuously checks the health and performance of a large fleet of user-facing machines and alerts when something needs attention.",
+      "featured": true
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Impact Award — Winner (2025)",
+      "description": "Individual, business-line-level recognition for leading AI-driven transformation of technology operations."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Master of Computer Applications (MCA)",
+      "issuer": "Guru Jambheshwar University of Science & Technology, Hisar"
+    },
+    {
+      "title": "Bachelor of Computer Applications (BCA)",
+      "issuer": "Kurukshetra University, Kurukshetra"
+    },
+    {
+      "title": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+      "issuer": "Microsoft"
+    },
+    {
+      "title": "ITIL v3 Foundation",
+      "issuer": "Certification"
+    },
+    {
+      "title": "AHM-250 — Healthcare Management",
+      "issuer": "Certification"
+    },
+    {
+      "title": "Claims SME — Level 2",
+      "issuer": "Optum / UnitedHealth Group"
+    },
+    {
+      "title": "Generative AI / Machine Learning / Advanced AI Topics — internal AI enablement program",
+      "issuer": "Optum / UnitedHealth Group"
+    }
+  ]
+}

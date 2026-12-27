@@ -1,5 +1,4 @@
-import { db } from "@/lib/db";
-import { publicUrl } from "@/lib/storage/url";
+import { getCareer, getProfile } from "@/lib/content";
 import { ProfessionalSummary } from "@/components/career/ProfessionalSummary";
 import { ExperienceTimeline } from "@/components/career/ExperienceTimeline";
 import { SkillsSection } from "@/components/career/SkillsSection";
@@ -10,12 +9,9 @@ import { FadeIn } from "@/components/animations/FadeIn";
 import type { Stat } from "@/components/ui/StatsGrid";
 import { pageMetadata } from "@/lib/seo/metadata";
 
-/* eslint-disable react-hooks/purity -- Server Component: this whole module
-   runs once per request, not subject to client re-render replay, so the
-   Date.now() call below computing years-of-experience is safe. */
-
-// Renders at request time — see app/(public)/page.tsx for why.
-export const dynamic = "force-dynamic";
+/* eslint-disable react-hooks/purity -- Server Component: rendered once at
+   build time, not subject to client re-render replay, so the Date.now() call
+   below computing years-of-experience is safe (it's as of the last build). */
 
 export const metadata = pageMetadata({
   title: "Career",
@@ -25,32 +21,9 @@ export const metadata = pageMetadata({
 
 const YEAR_MS = 1000 * 60 * 60 * 24 * 365;
 
-export default async function CareerPage() {
-  const [profile, experiences, skills, projects, achievements, certifications] =
-    await Promise.all([
-      db.profile.findFirst({ include: { resumeMedia: true } }),
-      db.experience.findMany({
-        where: { published: true },
-        orderBy: { startDate: "desc" },
-      }),
-      db.skill.findMany({
-        where: { published: true },
-        orderBy: { order: "asc" },
-      }),
-      db.project.findMany({
-        where: { published: true },
-        orderBy: [{ featured: "desc" }, { order: "asc" }],
-        include: { coverMedia: true },
-      }),
-      db.achievement.findMany({
-        where: { published: true },
-        orderBy: { order: "asc" },
-      }),
-      db.certification.findMany({
-        where: { published: true },
-        orderBy: { order: "asc" },
-      }),
-    ]);
+export default function CareerPage() {
+  const profile = getProfile();
+  const { experiences, skills, projects, achievements, certifications } = getCareer();
 
   const earliestStart = experiences.length
     ? Math.min(...experiences.map((experience) => experience.startDate.getTime()))
@@ -73,16 +46,16 @@ export default async function CareerPage() {
     stats.push({ label: "Skills", value: `${skills.length}` });
   }
 
-  const resumeUrl = profile?.resumeMedia ? publicUrl(profile.resumeMedia.key) : null;
+  const resumeUrl = profile.resume;
   const currentExperience = experiences.find((experience) => experience.current) ?? experiences[0];
 
   return (
     <>
       <ProfessionalSummary
-        name={profile?.name ?? null}
+        name={profile.name}
         title={currentExperience?.title ?? null}
         location={currentExperience?.location ?? null}
-        summary={profile?.summary ?? null}
+        summary={profile.summary}
       />
 
       <section className="mx-auto max-w-5xl px-6 py-16">

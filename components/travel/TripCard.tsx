@@ -1,17 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Media, TravelTrip } from "@/lib/generated/prisma/client";
-import { publicUrl } from "@/lib/storage/url";
+import type { TravelTrip } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { HoverLift } from "@/components/animations/HoverLift";
-
-type TripWithCover = TravelTrip & { coverMedia: Media | null };
 
 export function TripCard({
   trip,
   delay = 0,
 }: {
-  trip: TripWithCover;
+  trip: TravelTrip;
   delay?: number;
 }) {
   return (
@@ -21,13 +18,12 @@ export function TripCard({
           href={`/travel/${trip.slug}`}
           className="block h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
         >
-          {trip.coverMedia && (
+          {trip.cover && (
             <div className="relative aspect-video">
               <Image
-                src={publicUrl(trip.coverMedia.key)}
-                alt={trip.coverMedia.alt ?? trip.title}
+                src={trip.cover.src}
+                alt={trip.cover.alt ?? trip.title}
                 fill
-                unoptimized
                 className="object-cover"
               />
               {trip.latest && (

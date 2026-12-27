@@ -1,4 +1,4 @@
-import type { TravelLocation } from "@/lib/generated/prisma/client";
+import type { TravelLocation } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 
 // No mapping API key is configured (self-hosted, no new external

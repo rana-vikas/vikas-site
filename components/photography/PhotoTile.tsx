@@ -1,12 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 import { fadeIn } from "@/lib/motion/variants";
 
 export function PhotoTile({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   return (
-    <motion.div
+    <m.div
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
@@ -15,6 +15,6 @@ export function PhotoTile({ children, delay = 0 }: { children: ReactNode; delay?
       className="h-full w-full"
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

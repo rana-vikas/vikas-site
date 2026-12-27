@@ -44,8 +44,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# prisma generated client
-/lib/generated/
-
-# local backups (DB dumps, media mirror) — never commit real data
+# old self-hosted stack's local backups (DB dumps, media mirror)
 /backups/
+
+# image originals — `npm run images` writes the resized copies to public/images/
+/images-src/

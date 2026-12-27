@@ -1,4 +1,4 @@
-import { db } from "@/lib/db";
+import { getCricket } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { TeamStory } from "@/components/cricket/TeamStory";
 import { PlayersGrid } from "@/components/cricket/PlayersGrid";
@@ -7,38 +7,14 @@ import { TournamentsList } from "@/components/cricket/TournamentsList";
 import { MemoriesGallery } from "@/components/cricket/MemoriesGallery";
 import { pageMetadata } from "@/lib/seo/metadata";
 
-// Renders at request time — see app/(public)/page.tsx for why.
-export const dynamic = "force-dynamic";
-
 export const metadata = pageMetadata({
   title: "Cricket",
   description: "Indus Knights — players, matches, tournaments, and memories.",
   path: "/cricket",
 });
 
-export default async function CricketPage() {
-  const [team, players, matches, tournaments, memories] = await Promise.all([
-    db.cricketTeam.findFirst(),
-    db.cricketPlayer.findMany({
-      where: { published: true },
-      orderBy: { order: "asc" },
-      include: { photoMedia: true },
-    }),
-    db.cricketMatch.findMany({
-      where: { published: true },
-      orderBy: { matchDate: "desc" },
-      include: { tournament: true },
-    }),
-    db.tournament.findMany({
-      where: { published: true },
-      orderBy: { order: "asc" },
-    }),
-    db.cricketMemory.findMany({
-      where: { published: true },
-      orderBy: { order: "asc" },
-      include: { media: true },
-    }),
-  ]);
+export default function CricketPage() {
+  const { team, players, matches, tournaments, memories } = getCricket();
 
   return (
     <>

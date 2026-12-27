@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -15,9 +15,9 @@ import { EASE } from "@/lib/motion/tokens";
 import { ScrollIndicator } from "@/components/hero/ScrollIndicator";
 
 // Fixed brand copy for the hero's identity statement — this is the site's
-// core "trailer" line, not a per-field CMS value (the homepage's data-driven
+// core "trailer" line, not a per-field value (the homepage's data-driven
 // content is the latest-travel/featured-photography sections below, which
-// pull from Prisma; see app/(public)/page.tsx).
+// come from content/*.json; see app/(public)/page.tsx).
 const EYEBROW = "ENGINEER · CREATOR · CRICKETER · FITNESS · PHOTOGRAPHER · TRAVELLER";
 const SUPPORTING_TEXT =
   "A technology professional, creator, cricketer, fitness enthusiast, photographer and traveller — documenting the things that make life interesting.";
@@ -67,14 +67,14 @@ export function Hero() {
       onMouseLeave={handleMouseLeave}
       className="relative flex min-h-[720px] h-[92vh] items-center overflow-hidden bg-background sm:h-[95vh] lg:h-screen"
     >
-      <motion.div
+      <m.div
         aria-hidden
         style={{ y: imageY, scale: imageScale }}
         className="absolute inset-0"
       >
-        <motion.div
-          initial={{ scale: 1.06, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+        <m.div
+          initial={{ scale: 1.06 }}
+          animate={{ scale: 1 }}
           transition={{ duration: 1.2, ease: EASE }}
           style={
             enableParallax
@@ -91,8 +91,8 @@ export function Hero() {
             className="object-cover"
             sizes="100vw"
           />
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
 
       {/* Layered overlay: dark left, semi-transparent center, image visible on the right */}
       <div
@@ -105,7 +105,7 @@ export function Hero() {
         className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background to-transparent"
       />
 
-      <motion.div
+      <m.div
         style={{
           opacity: contentOpacity,
           y: contentY,
@@ -114,48 +114,48 @@ export function Hero() {
         className="relative z-10 mx-auto w-full max-w-[1200px] px-[18px] sm:px-8 lg:px-12"
       >
         <div className="max-w-[800px] pt-[8vh]">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6, ease: EASE }}
             className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground-secondary sm:text-xs"
           >
             {EYEBROW}
-          </motion.p>
+          </m.p>
 
           <h1 className="mt-5 font-semibold leading-[0.86] tracking-[-0.06em] text-foreground text-[clamp(48px,15vw,138px)] sm:text-[clamp(64px,9vw,138px)]">
             <span className="block overflow-hidden">
-              <motion.span
+              <m.span
                 initial={{ y: "110%" }}
                 animate={{ y: "0%" }}
                 transition={{ delay: 0.7, duration: 0.8, ease: EASE }}
                 className="block"
               >
                 THIS IS
-              </motion.span>
+              </m.span>
             </span>
             <span className="block overflow-hidden">
-              <motion.span
+              <m.span
                 initial={{ y: "110%" }}
                 animate={{ y: "0%" }}
                 transition={{ delay: 0.85, duration: 0.8, ease: EASE }}
                 className="block bg-gradient-to-r from-white via-cyan to-purple bg-clip-text text-transparent"
               >
                 MY WORLD.
-              </motion.span>
+              </m.span>
             </span>
           </h1>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.05, duration: 0.6, ease: EASE }}
             className="mt-8 max-w-[620px] text-base text-foreground-secondary sm:text-lg"
           >
             {SUPPORTING_TEXT}
-          </motion.p>
+          </m.p>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.6, ease: EASE }}
@@ -173,9 +173,9 @@ export function Hero() {
             >
               Recruiter View →
             </Link>
-          </motion.div>
+          </m.div>
         </div>
-      </motion.div>
+      </m.div>
 
       <ScrollIndicator />
     </section>

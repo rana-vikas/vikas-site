@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, m, useMotionValueEvent, useScroll } from "framer-motion";
 import type { NavItem } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { DURATION, EASE } from "@/lib/motion/tokens";
@@ -31,10 +31,8 @@ const mobileItem = {
 
 export function NavChrome({
   mainNav,
-  isAdmin,
 }: {
   mainNav: NavItem[];
-  isAdmin: boolean;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -53,7 +51,7 @@ export function NavChrome({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  const items = [...mainNav, ...(isAdmin ? [{ label: "Admin", href: "/admin" }] : [])];
+  const items = mainNav;
 
   return (
     <header
@@ -65,7 +63,7 @@ export function NavChrome({
       }}
     >
       <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-[18px] sm:px-8 lg:h-20 lg:px-12">
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, ease: EASE }}
@@ -76,9 +74,9 @@ export function NavChrome({
           >
             {siteConfig.name.toUpperCase()}
           </Link>
-        </motion.div>
+        </m.div>
 
-        <motion.nav
+        <m.nav
           initial="hidden"
           animate="visible"
           variants={linkStagger}
@@ -86,16 +84,16 @@ export function NavChrome({
           aria-label="Primary"
         >
           {items.map((item) => (
-            <motion.div key={item.href} variants={linkItem}>
+            <m.div key={item.href} variants={linkItem}>
               <Link
                 href={item.href}
                 className="relative py-1 transition-colors hover:text-foreground"
               >
                 {item.label}
               </Link>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.nav>
+        </m.nav>
 
         <button
           type="button"
@@ -121,7 +119,7 @@ export function NavChrome({
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <m.div
             id="mobile-nav-menu"
             initial="hidden"
             animate="visible"
@@ -134,7 +132,7 @@ export function NavChrome({
               aria-label="Mobile"
             >
               {items.map((item) => (
-                <motion.div key={item.href} variants={mobileItem}>
+                <m.div key={item.href} variants={mobileItem}>
                   <Link
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
@@ -142,10 +140,10 @@ export function NavChrome({
                   >
                     {item.label}
                   </Link>
-                </motion.div>
+                </m.div>
               ))}
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

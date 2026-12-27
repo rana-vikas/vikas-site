@@ -1,4 +1,4 @@
-import type { Skill } from "@/lib/generated/prisma/client";
+import type { Skill } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 
 export function SkillsSection({ skills }: { skills: Skill[] }) {

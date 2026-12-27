@@ -1,10 +1,7 @@
-import { db } from "@/lib/db";
+import { getChallenges } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { ChallengeCard } from "@/components/fitness/ChallengeCard";
 import { pageMetadata } from "@/lib/seo/metadata";
-
-// Renders at request time — see app/(public)/page.tsx for why.
-export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
   title: "Challenges",
@@ -12,12 +9,8 @@ export const metadata = pageMetadata({
   path: "/fitness/challenges",
 });
 
-export default async function FitnessChallengesPage() {
-  const challenges = await db.fitnessChallenge.findMany({
-    where: { published: true },
-    orderBy: { lengthDays: "asc" },
-    include: { _count: { select: { entries: true } } },
-  });
+export default function FitnessChallengesPage() {
+  const challenges = getChallenges();
 
   return (
     <section className="mx-auto max-w-5xl px-6 pb-24 pt-32">
@@ -32,7 +25,7 @@ export default async function FitnessChallengesPage() {
             <ChallengeCard
               key={challenge.id}
               challenge={challenge}
-              entryCount={challenge._count.entries}
+              entryCount={challenge.entryCount}
               delay={index * 0.08}
             />
           ))}

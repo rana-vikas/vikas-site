@@ -1,11 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Media, Photo } from "@/lib/generated/prisma/client";
-import { publicUrl } from "@/lib/storage/url";
+import type { Photo } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { PhotoTile } from "@/components/photography/PhotoTile";
-
-type FeaturedPhoto = Photo & { media: Media };
 
 // Asymmetric spans so the first photo reads as a lead image rather than a
 // uniform grid — cycles if there are more than 4 photos.
@@ -16,7 +13,7 @@ const SPAN_PATTERN = [
   "sm:col-span-2 sm:row-span-1",
 ];
 
-export function PhotographyTeaser({ photos }: { photos: FeaturedPhoto[] }) {
+export function PhotographyTeaser({ photos }: { photos: Photo[] }) {
   return (
     <section className="mx-auto max-w-[1200px] px-[18px] py-24 sm:px-8 lg:px-12 lg:py-32">
       <FadeIn>
@@ -45,19 +42,18 @@ export function PhotographyTeaser({ photos }: { photos: FeaturedPhoto[] }) {
               <PhotoTile delay={index * 0.08}>
                 <Link href="/photography" className="group relative block h-full w-full">
                   <Image
-                    src={publicUrl(photo.media.key)}
-                    alt={photo.media.alt ?? photo.caption ?? "Photo"}
+                    src={photo.image.src}
+                    alt={photo.image.alt ?? photo.caption ?? "Photo"}
                     fill
                     loading="lazy"
-                    unoptimized
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     sizes="(min-width: 1024px) 25vw, 50vw"
                   />
-                  {(photo.caption || photo.media.alt) && (
+                  {(photo.caption || photo.image.alt) && (
                     <div className="absolute inset-0 flex items-end bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       <div className="p-4">
                         <p className="text-xs font-semibold uppercase tracking-[0.15em] text-foreground">
-                          {photo.caption ?? photo.media.alt}
+                          {photo.caption ?? photo.image.alt}
                         </p>
                       </div>
                     </div>

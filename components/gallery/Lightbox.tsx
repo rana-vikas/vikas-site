@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, type TouchEvent } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import type { Media } from "@/lib/generated/prisma/client";
-import { publicUrl } from "@/lib/storage/url";
+import { m } from "framer-motion";
+
+import type { ContentImage } from "@/lib/content";
 import { formatMonthYear } from "@/lib/utils/date";
 
 const SWIPE_THRESHOLD = 50;
@@ -13,7 +13,7 @@ const SWIPE_THRESHOLD = 50;
 // other domains (e.g. Travel memories) can reuse it without EXIF fields.
 export type GalleryImage = {
   id: string;
-  media: Media;
+  image: ContentImage;
   caption?: string | null;
   camera?: string | null;
   lens?: string | null;
@@ -88,14 +88,14 @@ export function Lightbox({
   ].filter((item): item is { label: string; value: string } => Boolean(item));
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 flex flex-col bg-background/95 backdrop-blur"
       role="dialog"
       aria-modal="true"
-      aria-label={photo.media.alt ?? photo.caption ?? "Photo viewer"}
+      aria-label={photo.image.alt ?? photo.caption ?? "Photo viewer"}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -119,7 +119,7 @@ export function Lightbox({
             ←
           </button>
         )}
-        <motion.div
+        <m.div
           key={photo.id}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -127,15 +127,14 @@ export function Lightbox({
           className="relative h-full w-full max-w-4xl"
         >
           <Image
-            src={publicUrl(photo.media.key)}
-            alt={photo.media.alt ?? photo.caption ?? "Photo"}
+            src={photo.image.src}
+            alt={photo.image.alt ?? photo.caption ?? "Photo"}
             fill
-            unoptimized
             className="object-contain"
             sizes="100vw"
             priority
           />
-        </motion.div>
+        </m.div>
         {photos.length > 1 && (
           <button
             type="button"
@@ -163,6 +162,6 @@ export function Lightbox({
           </dl>
         )}
       </div>
-    </motion.div>
+    </m.div>
   );
 }

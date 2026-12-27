@@ -1,13 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Media, TravelTrip } from "@/lib/generated/prisma/client";
-import { publicUrl } from "@/lib/storage/url";
+import type { TravelTrip } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { RevealImage } from "@/components/travel/RevealImage";
 
-type LatestTrip = TravelTrip & { coverMedia: Media | null };
-
-export function LatestTravelSection({ trip }: { trip: LatestTrip | null }) {
+export function LatestTravelSection({ trip }: { trip: TravelTrip | null }) {
   return (
     <section className="mx-auto max-w-[1200px] px-[18px] py-24 sm:px-8 lg:px-12 lg:py-32">
       <FadeIn>
@@ -19,16 +16,15 @@ export function LatestTravelSection({ trip }: { trip: LatestTrip | null }) {
       {trip ? (
         <div className="mt-10 grid gap-8 lg:grid-cols-[58%_1fr] lg:items-center lg:gap-12">
           <RevealImage>
-            {trip.coverMedia && (
+            {trip.cover && (
               <Link
                 href={`/travel/${trip.slug}`}
                 className="relative block aspect-[4/3] overflow-hidden rounded-[28px] border border-border bg-panel lg:aspect-[16/11]"
               >
                 <Image
-                  src={publicUrl(trip.coverMedia.key)}
-                  alt={trip.coverMedia.alt ?? trip.title}
+                  src={trip.cover.src}
+                  alt={trip.cover.alt ?? trip.title}
                   fill
-                  unoptimized
                   loading="lazy"
                   className="object-cover"
                   sizes="(min-width: 1024px) 58vw, 100vw"

@@ -1,4 +1,4 @@
-import type { Competition } from "@/lib/generated/prisma/client";
+import type { Competition } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 
 export function CompetitionsList({

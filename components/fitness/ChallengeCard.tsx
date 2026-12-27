@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { FitnessChallenge } from "@/lib/generated/prisma/client";
+import type { FitnessChallenge } from "@/lib/content";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { HoverLift } from "@/components/animations/HoverLift";
 
