@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, type TouchEvent } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 import type { ContentImage } from "@/lib/content";
 import { formatMonthYear } from "@/lib/utils/date";
@@ -88,7 +88,7 @@ export function Lightbox({
   ].filter((item): item is { label: string; value: string } => Boolean(item));
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -119,7 +119,7 @@ export function Lightbox({
             ←
           </button>
         )}
-        <motion.div
+        <m.div
           key={photo.id}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -134,7 +134,7 @@ export function Lightbox({
             sizes="100vw"
             priority
           />
-        </motion.div>
+        </m.div>
         {photos.length > 1 && (
           <button
             type="button"
@@ -162,6 +162,6 @@ export function Lightbox({
           </dl>
         )}
       </div>
-    </motion.div>
+    </m.div>
   );
 }

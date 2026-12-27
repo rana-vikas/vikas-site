@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { homepageImages } from "@/config/homepageImages";
 import { fadeUp, staggerContainer, staggerItem } from "@/lib/motion/variants";
 import { EASE } from "@/lib/motion/tokens";
@@ -40,7 +40,7 @@ const pillars = [
 export function WorldsGrid() {
   return (
     <section id="worlds" className="mx-auto max-w-[1200px] px-[18px] py-24 sm:px-8 lg:px-12 lg:py-32">
-      <motion.p
+      <m.p
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
@@ -48,8 +48,8 @@ export function WorldsGrid() {
         className="text-xs font-semibold uppercase tracking-[0.22em] text-foreground-secondary"
       >
         Explore
-      </motion.p>
-      <motion.h2
+      </m.p>
+      <m.h2
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
@@ -60,9 +60,9 @@ export function WorldsGrid() {
         Different worlds.
         <br />
         One person.
-      </motion.h2>
+      </m.h2>
 
-      <motion.div
+      <m.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
@@ -70,16 +70,16 @@ export function WorldsGrid() {
         className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
       >
         {pillars.map((pillar) => (
-          <motion.div key={pillar.href} variants={staggerItem}>
+          <m.div key={pillar.href} variants={staggerItem}>
             <WorldCard {...pillar} />
-          </motion.div>
+          </m.div>
         ))}
-      </motion.div>
+      </m.div>
     </section>
   );
 }
 
-const MotionLink = motion.create(Link);
+const MotionLink = m.create(Link);
 
 // Shared hover-state variants — living on the outer `MotionLink`'s
 // `whileHover` and propagated to every nested `motion` descendant, so the
@@ -106,7 +106,7 @@ function WorldCard({
       whileHover="hover"
       className="group relative block h-[380px] overflow-hidden rounded-[28px] border border-border transition-colors duration-500 hover:border-border-hover sm:h-[420px] lg:h-[500px]"
     >
-      <motion.div
+      <m.div
         className="absolute inset-0"
         variants={imageHover}
         transition={{ duration: 0.7, ease: EASE }}
@@ -119,11 +119,11 @@ function WorldCard({
           className="object-cover"
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
-      </motion.div>
+      </m.div>
 
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent transition-opacity duration-500 group-hover:from-background/95" />
 
-      <motion.div
+      <m.div
         className="absolute inset-x-0 bottom-0 p-7 lg:p-8"
         variants={contentHover}
         transition={{ duration: 0.4, ease: EASE }}
@@ -139,11 +139,11 @@ function WorldCard({
         </p>
         <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-cyan">
           {cta}
-          <motion.span variants={arrowHover} transition={{ duration: 0.25, ease: EASE }}>
+          <m.span variants={arrowHover} transition={{ duration: 0.25, ease: EASE }}>
             →
-          </motion.span>
+          </m.span>
         </span>
-      </motion.div>
+      </m.div>
     </MotionLink>
   );
 }

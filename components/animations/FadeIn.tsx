@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { m, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 const variants: Variants = {
@@ -18,7 +18,7 @@ export function FadeIn({
   className?: string;
 }) {
   return (
-    <motion.div
+    <m.div
       className={className}
       initial="hidden"
       whileInView="visible"
@@ -27,6 +27,6 @@ export function FadeIn({
       variants={variants}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

@@ -13,9 +13,8 @@ import {
   tripFileSchema,
 } from "./schema";
 
-// Reads and validates everything under content/. This replaces the Prisma
-// queries: each getter below returns what the matching page used to query,
-// already filtered to published items and sorted the same way.
+// Reads and validates everything under content/. Each getter below returns
+// what its page needs, already filtered to published items and sorted.
 //
 // Files are read when a page renders (once per page at build time for a
 // static export), so edits show up on the next build — or immediately in
@@ -216,7 +215,7 @@ export const getTrips = () => content().trips;
 export const getTrip = (slug: string) => content().trips.find((trip) => trip.slug === slug) ?? null;
 export const getLatestTrip = () => content().trips[0] ?? null;
 
-// Item types for components to import in place of the Prisma ones.
+// Item types for components to import.
 export type Profile = Content["profile"];
 export type Experience = Content["career"]["experiences"][number];
 export type Skill = Content["career"]["skills"][number];

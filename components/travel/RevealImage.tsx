@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 import { imageReveal } from "@/lib/motion/variants";
 
@@ -9,13 +9,13 @@ import { imageReveal } from "@/lib/motion/variants";
 // Server Component.
 export function RevealImage({ children }: { children: ReactNode }) {
   return (
-    <motion.div
+    <m.div
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
       variants={imageReveal}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

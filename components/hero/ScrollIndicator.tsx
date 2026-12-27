@@ -1,12 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 export function ScrollIndicator() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 1.6, duration: 0.6 }}
@@ -16,7 +16,7 @@ export function ScrollIndicator() {
         Scroll to explore
       </span>
       <span className="relative h-8 w-px overflow-hidden bg-white/10">
-        <motion.span
+        <m.span
           className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-cyan to-transparent"
           animate={
             reduceMotion
@@ -30,6 +30,6 @@ export function ScrollIndicator() {
           }
         />
       </span>
-    </motion.div>
+    </m.div>
   );
 }
