@@ -60,7 +60,7 @@ export function CredentialsSection({
                       href={certification.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-cyan"
+                      className="hover:text-gold"
                     >
                       {certification.title}
                     </a>

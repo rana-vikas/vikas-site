@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { CONTACT_LIMITS, sendContactMessage } from "@/lib/contact";
 
 const inputClass =
-  "mt-1 w-full rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-foreground outline-none focus:border-cyan/40";
+  "mt-1 w-full rounded-lg glass px-3 py-2 text-sm text-foreground outline-none focus:border-gold/40";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
@@ -18,7 +18,7 @@ export function ContactForm() {
     return (
       <p className="text-sm text-muted">
         Email me at{" "}
-        <a href={`mailto:${siteConfig.email}`} className="text-cyan hover:underline">
+        <a href={`mailto:${siteConfig.email}`} className="text-gold hover:underline">
           {siteConfig.email}
         </a>
         .
@@ -49,7 +49,7 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <p className="text-sm text-cyan">
+      <p className="text-sm text-gold">
         Thanks for reaching out — I&apos;ll get back to you soon.
       </p>
     );

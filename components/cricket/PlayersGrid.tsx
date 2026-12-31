@@ -17,7 +17,7 @@ export function PlayersGrid({ players }: { players: CricketPlayer[] }) {
       {players.map((player, index) => (
         <FadeIn key={player.id} delay={index * 0.06}>
           <HoverLift>
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+            <div className="overflow-hidden rounded-2xl glass">
               {player.photo && (
                 <div className="relative aspect-square">
                   <Image

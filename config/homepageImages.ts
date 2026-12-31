@@ -13,8 +13,8 @@ export type HomepageImage = {
 
 export const homepageImages = {
   hero: {
-    src: "/images/homepage/hero.webp",
-    alt: "Placeholder cinematic backdrop — replace with a real photo of Vikas",
+    src: "/images/homepage/myprofilepic.webp",
+    alt: "Portrait of Vikas Rana in a black blazer and turtleneck against a dark studio backdrop with warm lights",
   },
   career: {
     src: "/images/homepage/career.webp",

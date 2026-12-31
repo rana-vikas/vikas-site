@@ -30,7 +30,7 @@ export function EquipmentList({ equipment }: { equipment: Equipment[] }) {
               <span
                 key={item.id}
                 title={item.description ?? undefined}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-sm text-foreground"
+                className="rounded-full glass px-3 py-1 text-sm text-foreground"
               >
                 {item.name}
               </span>

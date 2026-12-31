@@ -16,7 +16,7 @@ export function TripCard({
       <HoverLift className="h-full">
         <Link
           href={`/travel/${trip.slug}`}
-          className="block h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
+          className="block h-full overflow-hidden rounded-2xl glass"
         >
           {trip.cover && (
             <div className="relative aspect-video">
@@ -27,7 +27,7 @@ export function TripCard({
                 className="object-cover"
               />
               {trip.latest && (
-                <span className="absolute left-3 top-3 rounded-full border border-cyan/30 bg-background/80 px-3 py-1 text-xs text-cyan">
+                <span className="absolute left-3 top-3 rounded-full border border-gold/30 bg-background/80 px-3 py-1 text-xs text-gold">
                   Latest
                 </span>
               )}

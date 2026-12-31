@@ -17,7 +17,7 @@ export function ChallengeCard({
       <HoverLift className="h-full">
         <Link
           href={`/fitness/challenges/${challenge.slug}`}
-          className="block h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-cyan/40"
+          className="block h-full rounded-2xl glass p-6 transition-colors hover:border-gold/40"
         >
           <h3 className="text-lg font-medium text-foreground">
             {challenge.title}

@@ -28,7 +28,7 @@ export function SkillsSection({ skills }: { skills: Skill[] }) {
             {categorySkills.map((skill) => (
               <span
                 key={skill.id}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-sm text-foreground"
+                className="rounded-full glass px-3 py-1 text-sm text-foreground"
               >
                 {skill.name}
               </span>

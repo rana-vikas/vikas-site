@@ -17,7 +17,7 @@ export function RecruiterSection({
         </h2>
       </FadeIn>
       <FadeIn delay={0.1}>
-        <div className="mt-8 flex flex-col gap-8 rounded-2xl border border-white/10 bg-white/[0.03] p-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-8 rounded-2xl glass p-8 sm:flex-row sm:items-center sm:justify-between">
           {stats.length > 0 ? (
             <StatsGrid stats={stats} className="flex-1" />
           ) : (
@@ -28,7 +28,7 @@ export function RecruiterSection({
           <div className="flex shrink-0 flex-col items-start gap-3 sm:items-end">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="text-sm text-muted transition-colors hover:text-cyan"
+              className="text-sm text-muted transition-colors hover:text-gold"
             >
               {siteConfig.email}
             </a>

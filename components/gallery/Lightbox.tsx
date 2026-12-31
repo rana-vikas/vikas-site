@@ -102,7 +102,7 @@ export function Lightbox({
       <button
         type="button"
         onClick={onClose}
-        className="absolute right-4 top-4 z-10 rounded-full border border-white/10 bg-white/[0.03] p-2 text-foreground hover:border-cyan/40"
+        className="absolute right-4 top-4 z-10 rounded-full glass p-2 text-foreground hover:border-gold/40"
         aria-label="Close"
       >
         ✕
@@ -113,7 +113,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={goPrev}
-            className="absolute left-2 z-10 rounded-full border border-white/10 bg-white/[0.03] p-2 text-foreground hover:border-cyan/40 sm:left-6"
+            className="absolute left-2 z-10 rounded-full glass p-2 text-foreground hover:border-gold/40 sm:left-6"
             aria-label="Previous photo"
           >
             ←
@@ -139,7 +139,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={goNext}
-            className="absolute right-2 z-10 rounded-full border border-white/10 bg-white/[0.03] p-2 text-foreground hover:border-cyan/40 sm:right-6"
+            className="absolute right-2 z-10 rounded-full glass p-2 text-foreground hover:border-gold/40 sm:right-6"
             aria-label="Next photo"
           >
             →

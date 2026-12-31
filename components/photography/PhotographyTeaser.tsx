@@ -25,7 +25,7 @@ export function PhotographyTeaser({ photos }: { photos: Photo[] }) {
           </h2>
           <Link
             href="/photography"
-            className="hidden shrink-0 text-sm font-medium text-cyan transition-colors hover:text-foreground sm:block"
+            className="hidden shrink-0 text-sm font-medium text-gold transition-colors hover:text-foreground sm:block"
           >
             View all →
           </Link>
@@ -71,7 +71,7 @@ export function PhotographyTeaser({ photos }: { photos: Photo[] }) {
 
       <Link
         href="/photography"
-        className="mt-8 block text-sm font-medium text-cyan transition-colors hover:text-foreground sm:hidden"
+        className="mt-8 block text-sm font-medium text-gold transition-colors hover:text-foreground sm:hidden"
       >
         View all →
       </Link>
