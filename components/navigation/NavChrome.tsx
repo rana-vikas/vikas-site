@@ -83,7 +83,7 @@ export function NavChrome({
           initial="hidden"
           animate="visible"
           variants={linkStagger}
-          className="glass pointer-events-auto hidden items-center gap-1 rounded-full p-1.5 text-xs font-medium uppercase tracking-[0.12em] text-foreground-secondary md:flex"
+          className="glass pointer-events-auto hidden items-center gap-1 rounded-full p-1.5 text-xs font-medium uppercase tracking-[0.12em] text-foreground-secondary lg:flex"
           aria-label="Primary"
         >
           {items.map((item) => {
@@ -93,7 +93,7 @@ export function NavChrome({
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex min-h-11 items-center rounded-full px-4 transition-colors hover:bg-[var(--glass-strong)] hover:text-foreground ${
+                  className={`inline-flex min-h-11 items-center rounded-full px-3 transition-colors xl:px-4 hover:bg-[var(--glass-strong)] hover:text-foreground ${
                     active ? "bg-[var(--glass-strong)] text-gold" : ""
                   }`}
                 >
@@ -110,7 +110,7 @@ export function NavChrome({
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-menu"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="glass pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full text-foreground md:hidden"
+          className="glass pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full text-foreground lg:hidden"
         >
           <span className="relative block h-3 w-4">
             <span
@@ -134,7 +134,7 @@ export function NavChrome({
             animate="visible"
             exit="exit"
             variants={mobileMenu}
-            className="glass pointer-events-auto mx-3 rounded-3xl md:hidden"
+            className="glass pointer-events-auto mx-3 rounded-3xl lg:hidden"
           >
             <nav
               className="flex flex-col gap-1 px-[18px] py-6 text-base uppercase tracking-[0.1em] text-foreground-secondary"

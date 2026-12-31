@@ -14,6 +14,8 @@ file name and field, instead of breaking a page.
 | `cricket.json` | `team`, `players`, `tournaments`, `matches`, `memories` |
 | `photography.json` | `equipment` and `albums` (each with `photos`) |
 | `travel/<slug>.json` | One trip each — the file name is the URL slug |
+| `journal/<slug>.md` | One article each, written in Markdown — the file name is the URL slug (`/journal/<slug>`) |
+| `prompts.json` | The prompt library: a `prompts` array (optional file) |
 
 ## Conventions
 
@@ -45,6 +47,59 @@ file name and field, instead of breaking a page.
 HEIC photos from a phone aren't supported — export them as JPEG first.
 Camera details (`camera`, `lens`, `iso`, …) for the photography lightbox are
 typed into `photography.json` by hand, since the metadata is stripped.
+
+## Journal articles
+
+Each article is a Markdown file in `journal/`. It starts with a short header
+between `---` lines, then the text:
+
+```markdown
+---
+title: Writing prompts that behave
+date: 2026-12-20
+category: Tech
+summary: One or two sentences shown on the list and in link previews.
+tags: [ai, prompts]
+published: true
+---
+
+Your article starts here.
+
+## A heading
+
+A paragraph with **bold**, *italic*, `code` and a [link](https://example.com).
+```
+
+- `category` must be `Tech`, `Fitness` or `Thoughts` (add more in `JOURNAL_CATEGORIES`
+  in `lib/content/schema.ts`). `tags`, `cover.src`/`cover.alt` and `published`
+  are optional; `published: false` hides a draft.
+- Supported Markdown: `##`/`###`/`####` headings, paragraphs, `-` and `1.` lists,
+  `>` quotes, fenced code blocks, `---` rules, and an image on its own line:
+  `![alt text](/images/journal/photo.webp)` (add it with `npm run images`).
+  Raw HTML is not supported, and links must be `https://`, `mailto:` or start with `/`.
+- Articles are listed newest first; reading time is worked out from the word count.
+- The three files shipped here are **samples** — replace or delete them.
+
+## Prompts
+
+`prompts.json` holds the library shown at `/prompts`. One entry:
+
+```json
+{
+  "slug": "code-review-assistant",
+  "title": "Code review assistant",
+  "category": "Engineering",
+  "summary": "Review a pull request for correctness first, then readability.",
+  "prompt": ["You are a senior engineer reviewing a pull request.", "List correctness risks first."],
+  "tags": ["review", "code"],
+  "model": "Works with any chat model",
+  "featured": true
+}
+```
+
+`prompt` is an array of lines. `featured: true` shows that prompt on the homepage
+(otherwise the first one). The category filter on the page is built from the
+categories you use.
 
 ## Examples
 
