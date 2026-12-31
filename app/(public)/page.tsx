@@ -1,6 +1,8 @@
 import { getFeaturedPhotos, getLatestTrip } from "@/lib/content";
 import { Hero } from "@/components/hero/Hero";
+import { Ticker } from "@/components/hero/Ticker";
 import { WorldsGrid } from "@/components/cards/WorldsGrid";
+import { JournalPromptsTeaser } from "@/components/journal/JournalPromptsTeaser";
 import { LatestTravelSection } from "@/components/travel/LatestTravelSection";
 import { PhotographyTeaser } from "@/components/photography/PhotographyTeaser";
 import { RecruiterPanel } from "@/components/career/RecruiterPanel";
@@ -32,7 +34,9 @@ export default function Home() {
       <ScrollProgress />
       <Grain />
       <Hero />
+      <Ticker />
       <WorldsGrid />
+      <JournalPromptsTeaser />
       <LatestTravelSection trip={latestTrip} />
       <PhotographyTeaser photos={featuredPhotos} />
       <RecruiterPanel />

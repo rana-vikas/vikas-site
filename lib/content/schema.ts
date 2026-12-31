@@ -266,3 +266,34 @@ export const tripFileSchema = z.object({
   locations: z.array(travelLocationSchema).default([]),
   memories: z.array(travelMemorySchema).default([]),
 });
+
+// ── Journal & Prompts ────────────────────────────────────────────────────────
+
+export const JOURNAL_CATEGORIES = ["Tech", "Fitness", "Thoughts"] as const;
+
+// The `---` header of content/journal/<slug>.md (the article text is the body).
+export const journalFrontmatterSchema = z.object({
+  title: z.string().min(1),
+  date,
+  category: z.enum(JOURNAL_CATEGORIES),
+  summary: z.string().min(1),
+  tags: z.array(z.string()).default([]),
+  cover: optional(imageSchema),
+  published,
+});
+
+export const promptSchema = z.object({
+  slug,
+  title: z.string().min(1),
+  category: z.string().min(1),
+  summary: z.string().min(1),
+  // Array entries are lines of the prompt.
+  prompt: text("\n"),
+  tags: z.array(z.string()).default([]),
+  // Optional note such as "Works with any chat model".
+  model: optional(z.string()),
+  featured: z.boolean().default(false),
+  published,
+});
+
+export const promptsFileSchema = z.object({ prompts: z.array(promptSchema) });

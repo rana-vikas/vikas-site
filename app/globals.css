@@ -7,10 +7,13 @@
   --foreground: #f4f7fb;
   --foreground-secondary: #a8b2c0;
   --muted: #727d8d;
-  --accent-cyan: #69ddff;
-  --accent-purple: #9b83ff;
+  --accent-gold: #d9ae5f;
+  --accent-gold-soft: #f0cf8a;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.11);
+  --glass-border: rgba(243, 238, 230, 0.16);
   --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(105, 221, 255, 0.35);
+  --border-hover: rgba(217, 174, 95, 0.45);
   --radius-card: 28px;
 }
 
@@ -21,12 +24,34 @@
   --color-foreground: var(--foreground);
   --color-foreground-secondary: var(--foreground-secondary);
   --color-muted: var(--muted);
-  --color-cyan: var(--accent-cyan);
-  --color-purple: var(--accent-purple);
+  --color-gold: var(--accent-gold);
+  --color-gold-soft: var(--accent-gold-soft);
   --color-border: var(--border);
   --color-border-hover: var(--border-hover);
   --radius-card: var(--radius-card);
   --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-condensed: var(--font-barlow-condensed);
+}
+
+/* Frosted-glass surface: translucent fill, hairline border, blurred backdrop. */
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+@keyframes ticker-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes glow-drift {
+  to {
+    transform: translate(50px, 40px) scale(1.1);
+  }
 }
 
 body {

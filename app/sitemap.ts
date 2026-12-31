@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { getChallenges, getTrips } from "@/lib/content";
+import { getChallenges, getJournal, getTrips } from "@/lib/content";
 
 // Generated once at build time (required for the static export).
 export const dynamic = "force-static";
@@ -13,12 +13,15 @@ const staticRoutes: { path: string; changeFrequency: MetadataRoute.Sitemap[numbe
   { path: "/cricket", changeFrequency: "monthly", priority: 0.7 },
   { path: "/photography", changeFrequency: "monthly", priority: 0.7 },
   { path: "/travel", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/journal", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/prompts", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.5 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const trips = getTrips();
   const challenges = getChallenges();
+  const posts = getJournal();
   // Content has no edit timestamps; the build time is when it last changed.
   const builtAt = new Date();
 
@@ -43,5 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticEntries, ...tripEntries, ...challengeEntries];
+  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${siteConfig.url}/journal/${post.slug}`,
+    lastModified: post.date,
+    changeFrequency: "yearly",
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...tripEntries, ...challengeEntries, ...postEntries];
 }

@@ -17,7 +17,7 @@ export function ScrollIndicator() {
       </span>
       <span className="relative h-8 w-px overflow-hidden bg-white/10">
         <m.span
-          className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-cyan to-transparent"
+          className="absolute inset-x-0 top-0 h-full bg-gradient-to-b from-gold to-transparent"
           animate={
             reduceMotion
               ? { opacity: 0.5 }

@@ -19,7 +19,7 @@ export function EntryList({ entries }: { entries: FitnessEntry[] }) {
         <FadeIn
           key={entry.id}
           delay={(index % 10) * 0.03}
-          className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]"
+          className="overflow-hidden rounded-xl glass"
         >
           {entry.image && (
             <div className="relative aspect-video">

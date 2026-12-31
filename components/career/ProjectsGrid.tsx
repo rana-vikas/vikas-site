@@ -17,7 +17,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
       {projects.map((project, index) => {
         const href = project.url ?? project.repoUrl ?? undefined;
         const card = (
-          <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+          <div className="flex h-full flex-col overflow-hidden rounded-2xl glass">
             {project.cover && (
               <div className="relative aspect-video">
                 <Image
@@ -47,7 +47,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block h-full transition-colors hover:border-cyan/40"
+                  className="block h-full transition-colors hover:border-gold/40"
                 >
                   {card}
                 </a>

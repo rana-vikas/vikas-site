@@ -1,0 +1,73 @@
+{
+  "prompts": [
+    {
+      "slug": "code-review-assistant",
+      "title": "Code review assistant",
+      "category": "Engineering",
+      "summary": "Review a pull request for correctness first, then readability.",
+      "prompt": [
+        "You are a senior engineer reviewing a pull request.",
+        "List correctness risks first, then readability.",
+        "Quote the exact lines. Be concise and specific."
+      ],
+      "tags": ["review", "code"],
+      "model": "Works with any chat model",
+      "featured": true
+    },
+    {
+      "slug": "explain-it-simply",
+      "title": "Explain it simply",
+      "category": "Learning",
+      "summary": "Turn a technical topic into a clear explanation for a newcomer.",
+      "prompt": [
+        "Explain the following topic to someone new to it.",
+        "Use plain language, one analogy, and one concrete example.",
+        "Finish with three questions I can use to check my understanding.",
+        "",
+        "Topic: [paste topic here]"
+      ],
+      "tags": ["learning", "explain"]
+    },
+    {
+      "slug": "meeting-notes-to-actions",
+      "title": "Meeting notes to action items",
+      "category": "Productivity",
+      "summary": "Turn messy meeting notes into decisions, owners and next steps.",
+      "prompt": [
+        "Below are rough notes from a meeting.",
+        "Return: 1) decisions made, 2) action items with an owner and a due date if mentioned, 3) open questions.",
+        "Keep each point to one line.",
+        "",
+        "Notes: [paste notes here]"
+      ],
+      "tags": ["meetings", "summary"]
+    },
+    {
+      "slug": "workout-plan-builder",
+      "title": "Workout plan builder",
+      "category": "Fitness",
+      "summary": "Draft a simple weekly strength plan around your time and equipment.",
+      "prompt": [
+        "Create a 4-week strength training plan.",
+        "Days per week: [number]. Time per session: [minutes]. Equipment: [list].",
+        "Give sets, reps and rest for each exercise, and a progression for each week.",
+        "Keep it beginner-friendly and note which exercises to swap if something hurts."
+      ],
+      "tags": ["training", "planning"]
+    },
+    {
+      "slug": "photo-caption-writer",
+      "title": "Photo caption writer",
+      "category": "Creative",
+      "summary": "Write a few caption options for a photo, in different tones.",
+      "prompt": [
+        "I will describe a photo. Write three caption options:",
+        "one short and punchy, one reflective, one with light humour.",
+        "Keep each under 25 words and avoid clichés.",
+        "",
+        "Photo: [describe the photo and where it was taken]"
+      ],
+      "tags": ["photography", "writing"]
+    }
+  ]
+}

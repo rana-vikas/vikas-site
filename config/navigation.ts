@@ -5,6 +5,8 @@ export type NavItem = {
 
 export const mainNav: NavItem[] = [
   { label: "Career", href: "/career" },
+  { label: "Prompts", href: "/prompts" },
+  { label: "Journal", href: "/journal" },
   { label: "Fitness", href: "/fitness" },
   { label: "Cricket", href: "/cricket" },
   { label: "Photography", href: "/photography" },

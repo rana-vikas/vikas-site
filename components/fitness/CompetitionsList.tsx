@@ -31,7 +31,7 @@ export function CompetitionsList({
             )}
           </div>
           {competition.result && (
-            <span className="shrink-0 rounded-full border border-cyan/30 px-3 py-1 text-xs text-cyan">
+            <span className="shrink-0 rounded-full border border-gold/30 px-3 py-1 text-xs text-gold">
               {competition.result}
             </span>
           )}

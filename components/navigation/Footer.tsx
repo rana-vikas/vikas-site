@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-[var(--glass-border)] bg-[var(--glass)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-[18px] py-12 sm:px-8 lg:flex-row lg:items-start lg:justify-between lg:px-12">
         <div className="max-w-xs">
           <p className="text-sm font-semibold tracking-[0.08em] text-foreground">

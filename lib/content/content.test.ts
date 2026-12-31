@@ -27,6 +27,18 @@ describe("content/ (the real site content)", () => {
     expect(content.profile.summary?.split("\n\n")).toHaveLength(3);
   });
 
+  it("loads the journal and prompts", () => {
+    expect(content.journal.length).toBeGreaterThan(0);
+    const dates = content.journal.map((post) => post.date.getTime());
+    expect(dates).toEqual([...dates].sort((x, y) => y - x));
+    for (const post of content.journal) {
+      expect(post.blocks.length).toBeGreaterThan(0);
+      expect(post.readingMinutes).toBeGreaterThanOrEqual(1);
+    }
+    expect(content.prompts.length).toBeGreaterThan(0);
+    expect(new Set(content.prompts.map((p) => p.slug)).size).toBe(content.prompts.length);
+  });
+
   it("sorts experience newest first", () => {
     const starts = content.career.experiences.map((e) => e.startDate.getTime());
     expect(starts).toEqual([...starts].sort((a, b) => b - a));
@@ -114,6 +126,55 @@ describe("loadContent with fixtures", () => {
     const [challenge] = content.fitness.challenges;
     expect(challenge.entryCount).toBe(2);
     expect(challenge.entries.map((e) => e.dayNumber)).toEqual([1, 2]);
+  });
+
+  it("loads journal articles, hides drafts and sorts newest first", () => {
+    baseFixture();
+    const post = (extra: string, body = "Some words here.") =>
+      `---\ntitle: T\ndate: 2026-01-05\ncategory: Tech\nsummary: S\n${extra}---\n\n${body}`;
+    const writeText = (rel: string, text: string) => {
+      fs.mkdirSync(path.join(dir, path.dirname(rel)), { recursive: true });
+      fs.writeFileSync(path.join(dir, rel), text);
+    };
+    writeText("journal/older.md", post("").replace("2026-01-05", "2025-06-01"));
+    writeText("journal/newer.md", post("tags: [a, b]\n"));
+    writeText("journal/hidden.md", post("published: false\n"));
+    const { journal } = loadContent(dir);
+    expect(journal.map((p) => p.slug)).toEqual(["newer", "older"]);
+    expect(journal[0].tags).toEqual(["a", "b"]);
+    expect(journal[0].readingMinutes).toBe(1);
+  });
+
+  it("names the file and field when a journal header is invalid", () => {
+    baseFixture();
+    fs.mkdirSync(path.join(dir, "journal"));
+    fs.writeFileSync(
+      path.join(dir, "journal/bad-post.md"),
+      "---\ntitle: T\ndate: 2026-01-05\ncategory: Cooking\nsummary: S\n---\n\nBody",
+    );
+    expect(() => loadContent(dir)).toThrow(/journal\/bad-post\.md[\s\S]*category/);
+  });
+
+  it("fails when a journal article uses an image that is missing", () => {
+    baseFixture();
+    fs.mkdirSync(path.join(dir, "journal"));
+    fs.writeFileSync(
+      path.join(dir, "journal/pic.md"),
+      "---\ntitle: T\ndate: 2026-01-05\ncategory: Tech\nsummary: S\n---\n\n![x](/images/journal/nope.webp)",
+    );
+    expect(() => loadContent(dir)).toThrow(/nope\.webp/);
+  });
+
+  it("loads prompts, hides drafts and rejects duplicate slugs", () => {
+    baseFixture();
+    const one = { slug: "one", title: "One", category: "A", summary: "s", prompt: ["line 1", "line 2"] };
+    write("prompts.json", { prompts: [one, { ...one, slug: "two", published: false }] });
+    const { prompts } = loadContent(dir);
+    expect(prompts.map((p) => p.slug)).toEqual(["one"]);
+    expect(prompts[0].prompt).toBe("line 1\nline 2");
+
+    write("prompts.json", { prompts: [one, one] });
+    expect(() => loadContent(dir)).toThrow(/share the slug "one"/);
   });
 
   it("names the file and field when content is invalid", () => {

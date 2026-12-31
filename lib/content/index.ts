@@ -1,14 +1,18 @@
 import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
+import { parseFrontmatter } from "@/lib/markdown/frontmatter";
+import { countWords, imageSources, parseMarkdown } from "@/lib/markdown/parse";
 import { z } from "zod";
 import {
   careerFileSchema,
   challengeFileSchema,
   cricketFileSchema,
   fitnessFileSchema,
+  journalFrontmatterSchema,
   photographyFileSchema,
   profileSchema,
+  promptsFileSchema,
   slug as slugSchema,
   tripFileSchema,
 } from "./schema";
@@ -64,6 +68,45 @@ function readCollection<T extends z.ZodType<object>>(
       }
       return Object.assign(readJson(dir, rel, schema), { slug });
     });
+}
+
+// Every *.md article in a folder: validated `---` header + the Markdown body.
+function readJournal(dir: string) {
+  const folder = "journal";
+  const full = path.join(dir, folder);
+  if (!fs.existsSync(full)) return [];
+  return fs
+    .readdirSync(full)
+    .filter((name) => name.endsWith(".md"))
+    .sort()
+    .map((name) => {
+      const slug = name.slice(0, -".md".length);
+      const rel = `${folder}/${name}`;
+      if (!slugSchema.safeParse(slug).success) {
+        throw new ContentError(rel, "File name must be a slug: lowercase letters, numbers, and hyphens.");
+      }
+      let parsed: ReturnType<typeof parseFrontmatter>;
+      try {
+        parsed = parseFrontmatter(fs.readFileSync(path.join(full, name), "utf8"));
+      } catch (error) {
+        throw new ContentError(rel, error instanceof Error ? error.message : String(error));
+      }
+      const meta = journalFrontmatterSchema.safeParse(parsed.data);
+      if (!meta.success) throw new ContentError(rel, z.prettifyError(meta.error));
+      const blocks = parseMarkdown(parsed.body);
+      return {
+        ...meta.data,
+        slug,
+        id: slug,
+        blocks,
+        // Listed as `{ src }` objects so the build's missing-file check covers
+        // images used inside the article too.
+        images: imageSources(blocks).map((src) => ({ src })),
+        readingMinutes: Math.max(1, Math.ceil(countWords(parsed.body) / 200)),
+      };
+    })
+    .filter((post) => post.published)
+    .sort((a, b) => b.date.getTime() - a.date.getTime());
 }
 
 // Adds a stable `id` and the file position as `order`, then drops drafts.
@@ -192,7 +235,25 @@ export function loadContent(
     // The newest trip is the "latest" one (badge on its card, homepage feature).
     .map((trip, index) => ({ ...trip, latest: index === 0 }));
 
-  const content = { profile, career, fitness, cricket, photography, trips };
+  const journal = readJournal(dir);
+
+  // prompts.json is optional: no file means no prompts yet.
+  const promptsPath = path.join(dir, "prompts.json");
+  const promptsFile = fs.existsSync(promptsPath)
+    ? readJson(dir, "prompts.json", promptsFileSchema)
+    : { prompts: [] };
+  const seenPrompts = new Set<string>();
+  const prompts = promptsFile.prompts
+    .map((prompt) => {
+      if (seenPrompts.has(prompt.slug)) {
+        throw new ContentError("prompts.json", `Two prompts share the slug "${prompt.slug}".`);
+      }
+      seenPrompts.add(prompt.slug);
+      return { ...prompt, id: prompt.slug };
+    })
+    .filter((prompt) => prompt.published);
+
+  const content = { profile, career, fitness, cricket, photography, trips, journal, prompts };
   assertFilesExist(content, publicDir);
   return content;
 }
@@ -214,9 +275,14 @@ export const getFeaturedPhotos = (limit = 4) => content().photography.featuredPh
 export const getTrips = () => content().trips;
 export const getTrip = (slug: string) => content().trips.find((trip) => trip.slug === slug) ?? null;
 export const getLatestTrip = () => content().trips[0] ?? null;
+export const getJournal = () => content().journal;
+export const getJournalPost = (slug: string) => content().journal.find((post) => post.slug === slug) ?? null;
+export const getPrompts = () => content().prompts;
 
 // Item types for components to import.
 export type Profile = Content["profile"];
+export type JournalPost = Content["journal"][number];
+export type Prompt = Content["prompts"][number];
 export type Experience = Content["career"]["experiences"][number];
 export type Skill = Content["career"]["skills"][number];
 export type Project = Content["career"]["projects"][number];

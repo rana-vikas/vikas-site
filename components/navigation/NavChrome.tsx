@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from "framer-motion";
 import type { NavItem } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -37,6 +38,11 @@ export function NavChrome({
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { scrollY } = useScroll();
+  // The landing page already shows the name in big type, so the nav brand
+  // stays hidden there until the visitor scrolls past it. The slot is kept
+  // so the menu links don't shift.
+  const pathname = usePathname();
+  const brandHidden = pathname === "/" && !scrolled;
 
   useMotionValueEvent(scrollY, "change", (value) => {
     setScrolled(value > 8);
@@ -54,23 +60,20 @@ export function NavChrome({
   const items = mainNav;
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500"
-      style={{
-        backgroundColor: scrolled ? "rgba(7,9,13,0.80)" : "transparent",
-        backdropFilter: scrolled ? "blur(18px)" : "none",
-        borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
-      }}
-    >
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
       <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-[18px] sm:px-8 lg:h-20 lg:px-12">
         <m.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          animate={{ opacity: brandHidden ? 0 : 1 }}
           transition={{ duration: 0.6, ease: EASE }}
+          aria-hidden={brandHidden}
         >
           <Link
             href="/"
-            className="text-sm font-semibold tracking-[0.08em] text-foreground"
+            tabIndex={brandHidden ? -1 : undefined}
+            className={`glass inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold tracking-[0.08em] text-foreground ${
+              brandHidden ? "pointer-events-none" : "pointer-events-auto"
+            }`}
           >
             {siteConfig.name.toUpperCase()}
           </Link>
@@ -80,19 +83,25 @@ export function NavChrome({
           initial="hidden"
           animate="visible"
           variants={linkStagger}
-          className="hidden items-center gap-8 text-xs font-medium uppercase tracking-[0.12em] text-foreground-secondary md:flex"
+          className="glass pointer-events-auto hidden items-center gap-1 rounded-full p-1.5 text-xs font-medium uppercase tracking-[0.12em] text-foreground-secondary lg:flex"
           aria-label="Primary"
         >
-          {items.map((item) => (
-            <m.div key={item.href} variants={linkItem}>
-              <Link
-                href={item.href}
-                className="relative py-1 transition-colors hover:text-foreground"
-              >
-                {item.label}
-              </Link>
-            </m.div>
-          ))}
+          {items.map((item) => {
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <m.div key={item.href} variants={linkItem}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`inline-flex min-h-11 items-center rounded-full px-3 transition-colors xl:px-4 hover:bg-[var(--glass-strong)] hover:text-foreground ${
+                    active ? "bg-[var(--glass-strong)] text-gold" : ""
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </m.div>
+            );
+          })}
         </m.nav>
 
         <button
@@ -101,7 +110,7 @@ export function NavChrome({
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-menu"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground md:hidden"
+          className="glass pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full text-foreground lg:hidden"
         >
           <span className="relative block h-3 w-4">
             <span
@@ -125,7 +134,7 @@ export function NavChrome({
             animate="visible"
             exit="exit"
             variants={mobileMenu}
-            className="border-t border-border bg-background/95 backdrop-blur-2xl md:hidden"
+            className="glass pointer-events-auto mx-3 rounded-3xl lg:hidden"
           >
             <nav
               className="flex flex-col gap-1 px-[18px] py-6 text-base uppercase tracking-[0.1em] text-foreground-secondary"

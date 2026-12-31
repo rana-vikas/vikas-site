@@ -9,7 +9,7 @@ export function TeamStory({ team }: { team: CricketTeam | null }) {
           {team?.name ?? "Cricket"}
         </h1>
         {team?.tagline && (
-          <p className="mt-4 text-lg text-cyan">{team.tagline}</p>
+          <p className="mt-4 text-lg text-gold">{team.tagline}</p>
         )}
         <p className="mt-6 max-w-2xl text-lg text-muted">
           {team?.story ??

@@ -47,7 +47,7 @@ export function LatestTravelSection({ trip }: { trip: TravelTrip | null }) {
             )}
             <Link
               href="/travel"
-              className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-cyan transition-colors hover:text-foreground"
+              className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-gold transition-colors hover:text-foreground"
             >
               Explore all travel stories →
             </Link>

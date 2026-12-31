@@ -13,7 +13,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
     <div className="space-y-8 border-l border-white/10 pl-6">
       {items.map((item, index) => (
         <FadeIn key={item.id} delay={index * 0.05} className="relative">
-          <span className="absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full bg-cyan" />
+          <span className="absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full bg-gold" />
           <p className="text-xs uppercase tracking-widest text-muted">
             {item.period}
           </p>
@@ -27,7 +27,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
               .map((line) => line.trim())
               .filter(Boolean);
             return lines.length > 1 ? (
-              <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-muted marker:text-cyan/60">
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-muted marker:text-gold/60">
                 {lines.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
